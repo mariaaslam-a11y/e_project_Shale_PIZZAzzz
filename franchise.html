@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale Pizza Franchise - Premium Opportunity</title>
+    <link rel="stylesheet" href="franchise.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+   
+<!-----Navbar start -->
+    <div class="tax-bar">
+        "Shale-pizzasss: What you see is what you pay — tax included!" 
+    </div>
+
+    <div class="modal" id="orderModal"> 
+        <div class="container">
+            <img src="./images/shale pizza logo.png" alt="Pizza Logo" class="logo" /> 
+
+            <h2>Select your order type</h2>
+
+            <div class="toggle-buttons">
+                <button id="deliveryBtn" class="active">DELIVERY</button>
+                <button id="pickupBtn">PICK-UP</button>
+            </div>
+
+            <div id="deliveryForm" class="form-section">
+                <p>Please select your location</p>
+                <button class="location-btn">📍 Use Current Location</button>
+
+                <select id="deliveryLocation">
+                    <option value="">-- Select your area --</option>
+                    <option value="FB Area">FB Area</option>
+                    <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                    <option value="Nazimabad">Nazimabad</option>
+                    <option value="PECHS">PECHS</option>
+                </select>
+
+                <input type="text" id="deliveryPhone" placeholder="03xx-xxxxxxx" maxlength="11" />
+
+                <button id="deliverySelect" class="select-btn">Select</button>
+            </div>
+
+            <div id="pickupForm" class="form-section hidden">
+                <p>Which outlet would you like to pick-up from?</p>
+                <button class="location-btn">📍 Use Current Location</button>
+
+                <select id="pickupBranch">
+                    <option value="">-- Select a branch --</option>
+                    <option value="FB Area">FB Area</option>
+                    <option value="Gulshan">Gulshan</option>
+                    <option value="Nazimabad">Nazimabad</option>
+                </select>
+
+                <input type="text" id="pickupPhone" placeholder="03xx-xxxxxxx" maxlength="11" />
+
+                <div id="branchAddress" class="location-box hidden"></div>
+
+                <button id="pickupSelect" class="select-btn">Select</button>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="navbar" id="mainNavbar" style="display: none;"> 
+        <div class="logo">
+           <a href="/navbar/index.html"> <img src="/images/shale pizza logo.png" alt="Logo" class="colorlogo" height="80"></a>
+        </div>
+        <div class="nav-left">
+            <button class="btn" id="changeBranchBtn">
+                <i>📍 Change Branch</i>
+                <span class="loc-info" id="currentLocationDisplay">Current: Not Set</span>
+            </button>
+            <button class="btn">
+                <i>📞 021-111223727 </i>
+                <span class="loc-info">Call Outlet</span>
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <div class="cart-icon">
+                🛒
+                <span class="cart-badge" id="cartBadge"></span>
+            </div>
+            <button class="menu-toggle" id="menuToggle" onclick="toggleSidePanel()">☰</button>
+        </div>
+    </nav>
+    
+    <div id="sidePanelOverlay" class="side-panel-overlay" onclick="toggleSidePanel()"></div>
+    <div id="sidePanel" class="side-panel">
+        <button class="side-panel-close" onclick="toggleSidePanel()">✖</button>
+       
+        <a href="gallery.html" class="side-panel-option">
+            <i class="fas fa-map-marker-alt"></i> Gallery
+        </a>
+        <a href="franchise.html" class="side-panel-option">
+            <i class="fas fa-handshake"></i> Get a Franchise
+        </a>
+        <a href="menu.html" class="side-panel-option">
+            <i class="fas fa-envelope"></i> menu
+        </a>
+        <a href="feedback.html" class="side-panel-option">
+            <i class="fas fa-star"></i> Feedback
+        </a>
+      
+        <a href="contact.html" class="side-panel-option">
+            <i class="fas fa-envelope"></i> Contact Form
+        </a>
+    </div>
+<!--------- Navbar  End ------------>
+    <div class="main-container">
+        
+        <header class="header-section">
+            <h1 class="h1-title">
+                SHALE PIZZA
+            </h1>
+            <p class="header-subtitle">
+                Exclusive Franchise Opportunity Awaits
+            </p>
+            <a href="franchise-form.html" class="cta-button">
+                Inquire Now & Apply
+            </a>
+        </header>
+
+        <section class="intro-section">
+            <h2 class="h2-section" style="margin-bottom: 1rem;">
+                A Recipe for Exponential Growth
+            </h2>
+            <p>
+                Shale Pizza is not just a food business; it's a streamlined operational model focused on quality ingredients and customer loyalty. Join us in expanding our proven brand across key metropolitan areas.
+            </p>
+        </section>
+
+        <section class="content-section locations-section">
+            <h2 class="h2-section brand-primary">
+                Our Proven Market Presence 🌎
+            </h2>
+            
+            <div class="locations-grid">
+                
+                <div class="location-card">
+                    <img src="./images/khi branch.jpg" alt="Karachi Branch">
+                    <div class="card-content"><h3>KARACHI</h3><p>Nazimabad No.1 | Established 2019</p></div>
+                </div>
+                <div class="location-card">
+                    <img src="./images/lahore branch.jpg" alt="Lahore Branch">
+                    <div class="card-content"><h3>LAHORE</h3><p>Model Town Road | Flagship Location</p></div>
+                </div>
+                <div class="location-card">
+                    <img src="./images/multan branch.jpg" alt="Multan Branch">
+                    <div class="card-content"><h3>MULTAN</h3><p>DHA Multan | Strong Growth Market</p></div>
+                </div>
+                <div class="location-card">
+                    <img src="./images/islamabad branch.jpg" alt="Islamabad Branch">
+                    <div class="card-content"><h3>ISLAMABAD</h3><p>Commercial Market | Capital Presence</p></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="content-section" id="highlights-section" style="background-color: var(--color-background);">
+            <h2 class="h2-section brand-primary">
+                Why Invest with Shale Pizza?
+            </h2>
+            <div style="max-width: 800px; margin: 0 auto; padding: 0 1rem;">
+                <ul style="list-style-type: none; padding-left: 0; line-height: 2.2; font-size: 1.2rem; color: var(--color-text);">
+                    <li><span class="brand-primary" style="font-weight: 700;">✓ Low Initial Investment:</span> Highly competitive setup costs and equipment packages.</li>
+                    <li><span class="brand-primary" style="font-weight: 700;">✓ Comprehensive Training:</span> 4-week program covering operations, marketing, and finance.</li>
+                    <li><span class="brand-primary" style="font-weight: 700;">✓ High AOV (Average Order Value):</span> Proven strategies to maximize customer spend.</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" id="cta-mid-button" class="cta-button">
+                    View Investment Details
+                </a>
+            </div>
+        </section>
+
+        <footer class="footer-section">
+            <p>&copy; 2025 Shale Pizza Franchising. All rights reserved. | 
+                <a href="callback-request.html">Request Callback</a> 
+            </p>
+        </footer>
+    </div>
+    
+    <div id="details-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" id="close-details-modal">&times;</button>
+            <h3 class="brand-primary" style="font-family: var(--font-heading); font-size: 1.8rem; margin-top: 0;">Franchise Investment Details</h3>
+            
+            <div style="margin-top: 1rem; margin-bottom: 2rem;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Amount (Est.)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Franchise Fee</td>
+                            <td class="brand-primary" style="font-weight: 700;">$30,000</td>
+                        </tr>
+                        <tr>
+                            <td>Estimated Total Investment Range</td>
+                            <td>$150,000 - $250,000</td>
+                        </tr>
+                        <tr>
+                            <td>Royalty Fee (Monthly)</td>
+                            <td>6% of Gross Sales</td>
+                        </tr>
+                        <tr>
+                            <td>Term of Agreement</td>
+                            <td>10 Years</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="color: var(--color-light-text); font-size: 0.95rem; margin-bottom: 1.5rem;">
+                *The total investment includes construction, equipment, training, and 3 months of working capital.
+            </p>
+
+            <a href="franchise-form.html" id="open-franchise-from-details" class="submit-button" style="text-align: center;">
+                Proceed to Application
+            </a>
+        </div>
+    </div>
+    
+    <!-- ==========================
+      FOOTER SECTION
+========================== -->
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <h3>Shale Pizza 🍕</h3>
+      <p>Bold by design, crafted with love. Serving crispy, cheesy joy since 2020.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4 class="footer-heading">Quick Links</h4>
+      <ul>
+        <li><a href="menu.html" class="footer-link">Pizzas</a></li>
+        <li><a href="appetizers.html" class="footer-link">Appetizers</a></li>
+        <li><a href="beverages.html" class="footer-link">Beverages</a></li>
+        <li><a href="dessert.html" class="footer-link">Desserts</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3 class="footer-heading">Follow Us</h3>
+      <br>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/your_instagram_handle" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/your_facebook_page" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      </div>
+      <p class="text-muted mt-2">Fresh. Tasty. Always hot.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2025 Shale Pizza. All rights reserved.
+  </div>
+</footer>
+
+    <script>
+        // --- MODAL & BUTTON REFERENCES ---
+        const detailsModal = document.getElementById('details-modal');
+        const ctaMidButton = document.getElementById('cta-mid-button');
+        const closeDetailsModalButton = document.getElementById('close-details-modal');
+
+        // --- GENERIC MODAL OPEN/CLOSE FUNCTIONS ---
+        function openModal(modalElement) {
+            modalElement.style.display = 'flex';
+        }
+
+        function closeModal(modalElement) {
+            modalElement.style.display = 'none';
+        }
+        
+        // --- EVENT LISTENERS ---
+
+        // Middle CTA Button -> Open Details Modal
+        ctaMidButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            openModal(detailsModal);
+        });
+        
+        // Close Details Modal Button
+        closeDetailsModalButton.addEventListener('click', () => closeModal(detailsModal));
+
+        // Close modal if user clicks outside of the modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === detailsModal) closeModal(detailsModal);
+        });
+
+    </script>
+</body>
+<script src="navbar.js"></script>
+</html>

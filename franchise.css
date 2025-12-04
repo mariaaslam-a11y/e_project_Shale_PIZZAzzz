@@ -1,0 +1,340 @@
+/* style.css - Olive Green & Mustard Theme */
+
+/* --- Custom Variables and Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    /* --- NEW OLIVE GREEN & MUSTARD COLORS --- */
+    --color-primary: #5A6F4E; /* Deep Olive Green */
+    --color-secondary: #FFC300; /* Vibrant Mustard Yellow */
+    --color-background: #FDFDF7; /* Very Light Creamy Background */
+    --color-text: #333333; /* Dark Charcoal Text */
+    --color-light-text: #606C38; /* Lighter Olive for descriptions */
+    --color-footer: #3A4730; /* Darker Olive for footer */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    max-width: 1100px;
+    margin: 30px auto; 
+    background-color: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); /* Softer shadow */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* --- Brand Colors --- */
+.brand-primary {
+    color: var(--color-primary);
+}
+
+.brand-secondary {
+    color: var(--color-secondary);
+}
+
+/* --- Header Section --- */
+.header-section {
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+    background-color: var(--color-primary); /* Olive Green Header */
+    color: white;
+}
+
+.h1-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.header-subtitle {
+    font-size: 1.4rem;
+    font-weight: 300;
+    margin-top: 0.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.8rem 3rem;
+    background-color: var(--color-secondary); /* Mustard Yellow button */
+    color: var(--color-text);
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 5px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); 
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    background-color: #e6b300; /* Slightly darker Mustard on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* --- General Section Styling --- */
+.content-section {
+    padding: 4rem 2rem;
+}
+
+.h2-section {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--color-text); 
+    text-transform: uppercase;
+}
+
+/* --- Intro Section (High Contrast) --- */
+.intro-section {
+    background-color: var(--color-primary); /* Olive Green Intro */
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+.intro-section h2 { color: var(--color-secondary); } /* Accent color on primary background */
+.intro-section p { max-width: 900px; margin: 0 auto; font-size: 1.1rem; }
+
+/* --- Location Grid --- */
+.locations-section {
+    background-color: #ffffff;
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.location-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); /* Softer shadow */
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.location-card img {
+    height: 180px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+.location-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+}
+
+.location-card p {
+    font-size: 0.9rem;
+    color: var(--color-light-text);
+}
+
+/* --- Form Groups (Common to Form Pages) --- */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.4rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(90, 111, 78, 0.2); /* Primary color focus ring */
+}
+
+.submit-button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #4C5B42; /* Slightly darker primary on hover */
+}
+
+/* --- Form Messages (Success/Error) --- */
+#form-message, #callback-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.success-message {
+    background-color: #e6ffed; /* Light Green */
+    color: #1e7046;
+}
+
+.error-message {
+    background-color: #ffeeee; /* Light Red */
+    color: #923030;
+}
+
+/* --- Footer --- */
+.footer-section {
+    padding: 2rem;
+    background-color: var(--color-footer); /* Darker Olive for footer */
+    text-align: center;
+    color: #f1f1f1;
+    font-size: 0.875rem;
+}
+
+.footer-section a {
+    color: var(--color-secondary); /* Accent color for links */
+    text-decoration: none;
+}
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* --- Specific styles for dedicated form pages (franchise_form.html, callback_request.html) --- */
+.form-page-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+.form-page-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--color-secondary);
+}
+.form-page-header .logo {
+    max-width: 150px; /* Adjust as needed */
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* --- Modal Overlay & Content (For Investment Details) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    animation: fadeIn 0.3s ease-out;
+    position: relative; /* For close button positioning */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.8rem; /* Larger close button */
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.close-button:hover {
+    color: var(--color-primary);
+}
+
+.modal-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+.modal-content table th, .modal-content table td {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+.modal-content table th {
+    background-color: #f8f8f8;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Adjusted button style inside modal */
+.modal-content .submit-button {
+    background-color: var(--color-secondary); /* Use mustard for action button in modal */
+    color: var(--color-text);
+    font-size: 1.1rem;
+    padding: 0.9rem;
+}
+.modal-content .submit-button:hover {
+    background-color: #e6b300;
+}

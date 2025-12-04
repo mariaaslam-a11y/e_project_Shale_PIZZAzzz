@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale Pizza - Request a Callback</title>
+    <link rel="stylesheet" href="franchise.css">
+    <style>
+        /* Specific styles for the dedicated form page */
+        .form-page-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        .form-page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-secondary);
+        }
+        .form-page-header .logo {
+            max-width: 150px; /* Adjust as needed */
+            height: auto;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container" style="min-height: auto; box-shadow: none;">
+        <div class="form-page-container">
+            <header class="form-page-header">
+                <img src="./images/shale pizza logo.png" alt="Shale Pizza Logo" class="logo">
+                <h1 class="h1-title brand-primary" style="font-size: 2.5rem; letter-spacing: 0;">Request a Callback</h1>
+                <p style="color: var(--color-light-text); margin-top: 10px;">Fill out your details, and a dedicated representative will call you soon to discuss the opportunity.</p>
+            </header>
+
+            <div id="callback-message" class="hidden" style="display: none;"></div>
+            
+            <form id="callback-form" action="#" method="POST">
+                
+                <div class="form-group"><label for="callback-name">Your Full Name <span class="brand-secondary">*</span></label><input type="text" id="callback-name" name="callbackName" required placeholder="Full Name"></div>
+                
+                <div class="form-group"><label for="callback-phone">Phone Number <span class="brand-secondary">*</span></label><input type="tel" id="callback-phone" name="callbackPhone" required placeholder="+92 3XX-XXXXXXX"></div>
+                
+                <div class="form-group"><label for="callback-email">Email Address <span class="brand-secondary">*</span></label><input type="email" id="callback-email" name="callbackEmail" required placeholder="Email Address"></div>
+
+                <div class="form-group"><label for="callback-time">Preferred Time Zone / Slot</label>
+                    <input type="text" id="callback-time" name="callbackTime" placeholder="e.g., Morning PKT or 3 PM EST">
+                </div>
+
+                <a href="franchise.html" class="cta-button" style="display: inline-block; width: 48%; padding: 10px; margin-top: 15px; text-align: center; background-color: #ddd; color: var(--color-text);">← Back to Home</a>
+                
+                <button type="submit" id="submit-callback-button" class="submit-button" style="width: 48%; margin-top: 15px; float: right;">
+                    Submit Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('callback-form');
+        const messageDiv = document.getElementById('callback-message');
+
+        // --- Session Storage: Load Data ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedData = sessionStorage.getItem('callbackFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                for (const key in data) {
+                    const input = document.getElementById(key);
+                    if (input) input.value = data[key];
+                }
+            }
+        });
+
+        // --- Form Validation & Submission ---
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const phoneInput = document.getElementById('callback-phone');
+            const emailInput = document.getElementById('callback-email');
+            
+            messageDiv.style.display = 'none';
+            messageDiv.textContent = '';
+            messageDiv.className = '';
+
+            // Validation Checks
+            let isValid = true;
+            let errorMessage = '';
+
+            // Basic Phone & Email Validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value)) {
+                errorMessage += '⛔ Please enter a valid email address.<br>';
+                emailInput.focus();
+                isValid = false;
+            }
+
+            // Basic Phone Number Validation (Regex for common international format with spaces/dashes)
+            const phoneRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/;
+            if (!phoneRegex.test(phoneInput.value) || phoneInput.value.length < 10) {
+                 errorMessage += '⛔ Please enter a valid phone number (min 10 digits).<br>';
+                 phoneInput.focus();
+                 isValid = false;
+            }
+            
+            if (!isValid) {
+                messageDiv.className = 'error-message'; 
+                messageDiv.innerHTML = errorMessage;
+                messageDiv.style.display = 'block';
+                return; 
+            }
+
+            // --- Session Storage: Save Data ---
+            const formData = {
+                'callback-name': document.getElementById('callback-name').value,
+                'callback-phone': document.getElementById('callback-phone').value,
+                'callback-email': document.getElementById('callback-email').value,
+                'callback-time': document.getElementById('callback-time').value,
+            };
+            sessionStorage.setItem('callbackFormData', JSON.stringify(formData));
+
+            // --- Submission Simulation ---
+            messageDiv.className = 'success-message';
+            messageDiv.innerHTML = '📞 <strong>Request Received!</strong> We will call you soon. Thank you.';
+            messageDiv.style.display = 'block';
+            
+            form.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shale Pizza - Official Application</title>
+    <link rel="stylesheet" href="/franchise/franchise.css">
+    <style>
+        /* Specific styles for the dedicated form page */
+        .form-page-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        .form-page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-secondary);
+        }
+        .form-page-header .logo {
+            /* Using the uploaded logo file name */
+            max-width: 150px; 
+            height: auto;
+            margin-bottom: 20px;
+        }
+        /* --- Prospectus/Confirmation Section --- */
+        .prospectus-confirmation-section {
+            background-color: #f0f8ed; /* Light green/cream background */
+            border: 1px solid #d4edda;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-text);
+        }
+        .prospectus-confirmation-section p {
+             margin: 5px 0;
+        }
+        .prospectus-confirmation-section strong {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container" style="min-height: auto; box-shadow: none;">
+        <div class="form-page-container">
+            <header class="form-page-header">
+                <img src="/images/shale pizza logo.png" alt="Shale Pizza Logo" class="logo">
+                <h1 class="h1-title brand-primary" style="font-size: 2.5rem; letter-spacing: 0;">Official Franchise Application</h1>
+                <p style="color: var(--color-light-text); margin-top: 10px;">Please fill out the form accurately to proceed with your franchise inquiry.</p>
+            </header>
+
+            <div id="prospectus-section" class="prospectus-confirmation-section" style="display: none;">
+                <p>✅ <strong>Application Successful!</strong></p>
+                <p>Your application has been received. The detailed prospectus will be sent to your registered email address <strong><span id="submitted-email" style="font-weight: bold;"></span></strong> within 1 hour.</p>
+                <p style="margin-top: 10px; font-weight: bold; color: var(--color-primary);">Please check your inbox.</p>
+            </div>
+
+            <div id="form-message" class="hidden" style="display: none;"></div>
+            
+            <form id="franchise-form" action="#" method="POST">
+                
+                <div class="form-group"><label for="full-name">Full Name <span class="brand-secondary">*</span></label><input type="text" id="full-name" name="fullName" required placeholder="Your Name"></div>
+                <div class="form-group"><label for="age">Age <span class="brand-secondary">*</span></label><input type="number" id="age" name="age" required min="18" max="99" placeholder="Enter Your Age (18-99)"></div>
+                <div class="form-group"><label for="email">Email Address <span class="brand-secondary">*</span></label><input type="email" id="email" name="email" required placeholder="you@example.com"></div>
+                <div class="form-group"><label for="location">Target Operating City <span class="brand-secondary">*</span></label><input type="text" id="location" name="location" required placeholder="City, Province/State"></div>
+                
+                <a href="/franchise/franchise.html" class="cta-button" style="display: inline-block; width: 48%; padding: 10px; margin-top: 15px; text-align: center; background-color: #ddd; color: var(--color-text);">← Back to Home</a>
+                
+                <button type="submit" id="submit-button" class="submit-button" style="width: 48%; margin-top: 15px; float: right;">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('franchise-form');
+        const messageDiv = document.getElementById('form-message');
+        const prospectusSection = document.getElementById('prospectus-section');
+
+        // --- Session Storage: Load Data ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedData = sessionStorage.getItem('franchiseFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                for (const key in data) {
+                    const input = document.getElementById(key);
+                    if (input) input.value = data[key];
+                }
+            }
+
+            // Removed URL parameter check as download is no longer happening
+        });
+
+        // --- Form Validation & Submission ---
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const ageInput = document.getElementById('age');
+            const emailInput = document.getElementById('email');
+            const age = parseInt(ageInput.value, 10);
+            
+            messageDiv.style.display = 'none';
+            messageDiv.textContent = '';
+            messageDiv.className = '';
+
+            // Validation Checks
+            let isValid = true;
+            let errorMessage = '';
+
+            // ENGLISH ERROR MESSAGE
+            if (isNaN(age) || age < 18 || age > 99) {
+                errorMessage += '⛔ Please enter a valid age between 18 and 99.<br>';
+                ageInput.focus();
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            // ENGLISH ERROR MESSAGE
+            if (!emailRegex.test(emailInput.value)) {
+                errorMessage += '⛔ Please enter a valid email address.<br>';
+                emailInput.focus();
+                isValid = false;
+            }
+            
+            const requiredInputs = form.querySelectorAll('[required]');
+            requiredInputs.forEach(input => {
+                if (!input.value.trim()) {
+                    if (isValid) { 
+                        input.focus();
+                    }
+                    const labelText = input.previousElementSibling ? input.previousElementSibling.textContent.replace(/\s*\*$/g, '').trim() : 'a required';
+                    // ENGLISH ERROR MESSAGE
+                    errorMessage += `⛔ Please fill out the "${labelText}" field.<br>`;
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                messageDiv.className = 'error-message'; 
+                messageDiv.innerHTML = errorMessage; 
+                messageDiv.style.display = 'block';
+                return; 
+            }
+
+            // --- Session Storage: Save Data ---
+            const formData = {
+                'full-name': document.getElementById('full-name').value,
+                'age': document.getElementById('age').value,
+                'email': document.getElementById('email').value,
+                'location': document.getElementById('location').value,
+            };
+            sessionStorage.setItem('franchiseFormData', JSON.stringify(formData));
+
+
+            // --- Submission Simulation ---
+            messageDiv.className = 'success-message';
+            // ENGLISH SUCCESS MESSAGE
+            messageDiv.innerHTML = '✅ <strong>Application Sent!</strong> Your inquiry is being reviewed. Thank you.';
+            messageDiv.style.display = 'block';
+            
+            form.style.display = 'none';
+
+            // Show confirmation message and inject email address
+            const userEmail = document.getElementById('email').value;
+            document.getElementById('submitted-email').textContent = userEmail;
+            prospectusSection.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* beverages.css — Unified with brand style */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --accent: #111;
+  --muted: #666;
+  --olive-green: #556B2F;        /* Olive green for buttons */
+  --mustard-light: #D4A017;
+  --mustard-dark: #C6A961;
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  background: linear-gradient(180deg, #f7fdff, #ffffff);
+  color: var(--accent);
+  margin: 0;
+  padding-top: 80px; /* Prevent navbar overlap */
+}
+
+/* ===== NAVBAR ===== */
+.menu-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, #1e1e1e, #b30000, #ff6600);
+  padding: 14px 0;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+}
+
+.menu-navbar ul {
+  display: flex;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-navbar ul li a {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s ease-in-out;
+}
+
+.menu-navbar ul li a:hover,
+.menu-navbar ul li a.active {
+  color: #ffb100;
+  transform: translateY(-3px);
+  text-shadow: 0 0 10px rgba(255, 255, 200, 0.8);
+}
+
+/* ===== CARDS ===== */
+.menu-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(17, 17, 17, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+}
+
+.menu-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ===== OLIVE GREEN BUTTONS (not blue!) ===== */
+.btn.add-cart {
+  background-color: var(--olive-green);
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  box-shadow: 0 4px 10px rgba(85, 107, 47, 0.2);
+}
+
+.btn.add-cart:hover {
+  background-color: #4a5a28;
+  transform: translateY(-2px);
+}
+
+/* Typography */
+h2 {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.card-title {
+  font-weight: 700;
+}
+
+.card-text {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* ===== FOOTER ===== */
+.footer-section {
+  background: linear-gradient(135deg, var(--mustard-light), var(--mustard-dark));
+  color: var(--accent);
+  border-top: 2px solid var(--olive-green);
+}
+
+.footer-brand {
+  color: var(--olive-green);
+  font-size: 1.8rem;
+}
+
+.footer-heading {
+  color: var(--olive-green);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--olive-green);
+  padding-left: 5px;
+}
+
+.social-icon i {
+  color: var(--accent);
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-icon:hover i {
+  color: var(--olive-green);
+  transform: scale(1.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-section .row > div {
+    text-align: center !important;
+  }
+  .menu-card .card-img-top {
+    height: 180px;
+  }
+}

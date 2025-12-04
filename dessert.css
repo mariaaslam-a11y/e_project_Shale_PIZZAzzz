@@ -1,0 +1,128 @@
+/* desserts.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --olive-green: #556B2F;
+  --mustard-light: #D4A017;
+  --mustard-dark: #C6A961;
+  --accent: #222;
+}
+
+/* Fix navbar overlap */
+body {
+  font-family: 'Montserrat', sans-serif;
+  padding-top: 80px; /* IMPORTANT: pushes content below fixed navbar */
+  margin: 0;
+  background: linear-gradient(180deg, #fff7fb, #ffffff);
+  color: var(--accent);
+}
+
+/* ===== NAVBAR ===== */
+.menu-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, #1e1e1e, #b30000, #ff6600);
+  padding: 14px 0;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.4);
+  z-index: 1000;
+}
+
+.menu-navbar ul {
+  display: flex;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-navbar ul li a {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+
+.menu-navbar ul li a:hover {
+  color: #ffe082;
+  transform: translateY(-3px);
+}
+
+/* ===== CARDS ===== */
+.menu-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+}
+
+.menu-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+
+/* ===== OLIVE GREEN BUTTONS ===== */
+.btn.add-cart {
+  background-color: var(--olive-green);
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn.add-cart:hover {
+  background-color: #4a5a28;
+}
+
+/* ===== FOOTER ===== */
+.footer-section {
+  background: linear-gradient(135deg, var(--mustard-light), var(--mustard-dark));
+  color: var(--accent);
+  border-top: 2px solid var(--olive-green);
+}
+
+.footer-brand {
+  color: var(--olive-green);
+}
+
+.footer-heading {
+  color: var(--olive-green);
+  font-weight: 700;
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: var(--olive-green);
+}
+
+.social-icon i {
+  color: var(--accent);
+  transition: color 0.3s;
+}
+
+.social-icon:hover i {
+  color: var(--olive-green);
+}

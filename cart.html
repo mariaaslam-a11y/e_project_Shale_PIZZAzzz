@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart — Shale Pizza</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/menu/cart/cart.css">
+</head>
+<body>
+
+
+
+  <nav class="menu-navbar">
+  <ul>
+ <li><a href="/navbar/index.html" class="cart-link">BACK TO HOME ↺</a></li>
+</ul>
+</nav>  
+<main class="container my-5 py-4">
+  <div class="cart-wrapper p-4 p-md-5 rounded-3">
+    <h2 class="fw-bold text-white mb-2">Your Cart</h2>
+    <p class="text-white-50">Review items and checkout</p>
+
+    <div id="cart-items" class="mt-4"></div>
+
+    <div id="cart-summary" class="mt-4 text-white-75 fw-bold fs-5"></div>
+
+    <div class="mt-4 d-flex flex-column flex-md-row gap-3">
+      <button id="clear-cart" class="btn btn-outline-light flex-grow-1">Clear Cart</button>
+      <button id="checkout" class="btn btn-success flex-grow-1">Checkout</button>
+    </div>
+  </div>
+</main>
+
+<!-- ✅ Enhanced Footer -->
+<footer class="footer-section py-4 mt-5">
+  <div class="container">
+    <div class="text-center text-white-50 small">
+      <p>Follow us for deals & updates</p>
+      <div class="d-flex justify-content-center gap-4 mb-3">
+        <a href="https://www.instagram.com/your_instagram_handle" target="_blank" class="text-white fs-4">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/your_facebook_page" target="_blank" class="text-white fs-4">
+          <i class="bi bi-facebook"></i>
+        </a>
+      </div>
+      &copy; 2025 Shale Pizza. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script>
+  function renderCart() {
+    const wrapper = document.getElementById('cart-items');
+    const summary = document.getElementById('cart-summary');
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    if (!cart.length) {
+      wrapper.innerHTML = `
+        <div class="text-center py-5">
+          <i class="bi bi-cart-x fs-1 text-white-50 mb-3"></i>
+          <p class="text-white-75">Your cart is empty.<br>Add items from the menu!</p>
+          <a href="/menu/menu/menu.html" class="btn btn-outline-light mt-3">Browse Pizzas</a>
+        </div>
+      `;
+      summary.innerHTML = '';
+      return;
+    }
+
+    let html = '<div class="list-group">';
+    let total = 0;
+
+    cart.forEach((item, idx) => {
+      const qty = item.qty || 1;
+      const itemTotal = item.price * qty;
+      total += itemTotal;
+
+      html += `
+        <div class="list-group-item d-flex flex-column flex-md-row align-items-md-center justify-content-between p-3">
+          <div class="mb-2 mb-md-0">
+            <div class="fw-bold">${item.name}</div>
+            <div class="small text-white-50">₹${item.price} × ${qty}</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-olive decrease" data-i="${idx}">−</button>
+            <span class="px-2 text-white">${qty}</span>
+            <button class="btn btn-sm btn-olive increase" data-i="${idx}">+</button>
+            <button class="btn btn-sm btn-danger remove ms-2" data-i="${idx}">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    html += '</div>';
+    wrapper.innerHTML = html;
+    summary.innerHTML = `<div class="text-end">Total: <span class="text-white">₹${total}</span></div>`;
+  }
+
+  function saveAndRender(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  document.addEventListener('click', function(e) {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    if (e.target.closest('.remove')) {
+      const i = Number(e.target.closest('.remove').dataset.i);
+      cart.splice(i, 1);
+      saveAndRender(cart);
+    }
+
+    if (e.target.closest('.increase')) {
+      const i = Number(e.target.closest('.increase').dataset.i);
+      cart[i].qty = (cart[i].qty || 1) + 1;
+      saveAndRender(cart);
+    }
+
+    if (e.target.closest('.decrease')) {
+      const i = Number(e.target.closest('.decrease').dataset.i);
+      cart[i].qty = (cart[i].qty || 1) - 1;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      saveAndRender(cart);
+    }
+
+    if (e.target.id === 'clear-cart') {
+      if (confirm('Clear your entire cart?')) {
+        localStorage.removeItem('cart');
+        renderCart();
+      }
+    }
+
+    if (e.target.id === 'checkout') {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('✅ Order placed successfully!\n(Integrate real payment later)');
+      localStorage.removeItem('cart');
+      renderCart();
+    }
+  });
+
+  renderCart();
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

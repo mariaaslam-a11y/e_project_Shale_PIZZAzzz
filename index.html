@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Shale Pizza - Home</title>
+    <link rel="stylesheet" href="/navbar/navbar.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="navbar.css">
+
+
+</head>
+<body>
+
+    <div class="tax-bar">
+        "Shale-pizzasss: What you see is what you pay — tax included!" 
+    </div>
+
+    <div class="modal" id="orderModal"> 
+        <div class="container">
+            <img src="./images/shale pizza logo.png" alt="Pizza Logo" class="logo" />
+
+            <h2>Select your order type</h2>
+
+            <div class="toggle-buttons">
+                <button id="deliveryBtn" class="active">DELIVERY</button>
+                <button id="pickupBtn">PICK-UP</button>
+            </div>
+
+            <div id="deliveryForm" class="form-section">
+                <p>Please select your location</p>
+                <button class="location-btn">📍 Use Current Location</button>
+
+                <select id="deliveryLocation">
+                    <option value="">-- Select your area --</option>
+                    <option value="FB Area">FB Area</option>
+                    <option value="Gulshan-e-Iqbal">Gulshan-e-Iqbal</option>
+                    <option value="Nazimabad">Nazimabad</option>
+                    <option value="PECHS">PECHS</option>
+                </select>
+
+                <input type="text" id="deliveryPhone" placeholder="03xx-xxxxxxx" maxlength="11" />
+
+                <button id="deliverySelect" class="select-btn">Select</button>
+            </div>
+
+            <div id="pickupForm" class="form-section hidden">
+                <p>Which outlet would you like to pick-up from?</p>
+                <button class="location-btn">📍 Use Current Location</button>
+
+                <select id="pickupBranch">
+                    <option value="">-- Select a branch --</option>
+                    <option value="FB Area">FB Area</option>
+                    <option value="Gulshan">Gulshan</option>
+                    <option value="Nazimabad">Nazimabad</option>
+                </select>
+
+                <input type="text" id="pickupPhone" placeholder="03xx-xxxxxxx" maxlength="11" />
+
+                <div id="branchAddress" class="location-box hidden"></div>
+
+                <button id="pickupSelect" class="select-btn">Select</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="mainNavbar" style="display: none;"> 
+        <div class="logo">
+           <a href="index.html"> <img src="./images/shale pizza logo.png" alt="Logo" class="colorlogo" height="80"></a>
+        </div>
+        <div class="nav-left">
+            <button class="btn" id="changeBranchBtn">
+                <i>📍 Change Branch</i>
+                <span class="loc-info" id="currentLocationDisplay">Current: Not Set</span>
+            </button>
+            <button class="btn">
+                <i>📞 021-111223727 </i>
+                <span class="loc-info">Call Outlet</span>
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <div class="cart-icon">
+              <a href="cart.html">🛒</a>
+                <span class="cart-badge" id="cartBadge"></span>
+                
+            </div>
+            <button class="menu-toggle" id="menuToggle" onclick="toggleSidePanel()">☰</button>
+        </div>
+    </nav>
+    
+    <div id="sidePanelOverlay" class="side-panel-overlay" onclick="toggleSidePanel()"></div>
+    <div id="sidePanel" class="side-panel">
+        <button class="side-panel-close" onclick="toggleSidePanel()">✖</button>
+       
+        <a href="gallery.html" class="side-panel-option">
+            <i class="fas fa-map-marker-alt"></i> Gallery
+        </a>
+        <a href="franchise.html" class="side-panel-option">
+            <i class="fas fa-handshake"></i> Get a Franchise
+        </a>
+        <a href="menu.html" class="side-panel-option">
+            <i class="fas fa-envelope"></i>Menu
+        </a>
+        <a href="feedback.html" class="side-panel-option">
+            <i class="fas fa-star"></i> Feedback
+        </a>
+        <!-- <a href="/deals/index.html" class="side-panel-option">
+            <i class="fas fa-envelope"></i> 
+        </a> -->
+        <a href="contact.html" class="side-panel-option">
+            <i class="fas fa-envelope"></i> Contact Form
+        </a>
+    </div>
+
+    <div class="carousel-container" id="carouselSection" style="display: none;">
+        <div class="carousel-inner" id="carouselInner">
+            <div class="carousel-item">
+                <img src="./images/carousel2.png" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+                <img src="./images/carousel.png" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+                <img src="./images/carousel3.png" alt="Slide 3">
+            </div>
+        </div>
+   
+
+    <!-- ⭐ CUSTOMER REVIEWS -->
+<section class="reviews-pro">
+    <h2 class="main-title">Customer Love ❤️</h2>
+    
+    <div class="review-grid">
+        <div class="review-box">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“Perfectly baked crust and loaded cheese! My new fav pizza place!”</p>
+            <h4 class="review-author">— Ayesha</h4>
+        </div>
+
+        <div class="review-box">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“Delivery always on time — super friendly service!”</p>
+            <h4 class="review-author">— Sara</h4>
+        </div>
+
+        <div class="review-box">
+            <div class="stars">★★★★☆</div>
+            <p class="review-text">“Great flavors & amazing deals. Highly recommended!”</p>
+            <h4 class="review-author">— Hamza</h4>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==========================
+      FAQ SECTION
+========================== -->
+<section class="faq-cards">
+    <h2 class="main-title">Need Help❓</h2>
+
+    <div class="faq-container">
+
+        <div class="faq-card" onclick="openFAQ('We deliver to selected areas that you choose from Delivery options.')">
+            <div class="faq-icon">🚚</div>
+            <h4>Delivery Areas?</h4>
+        </div>
+
+        <div class="faq-card" onclick="openFAQ('Absolutely! Buy 1 Get 1 Free is available daily on selected flavors ✨')">
+            <div class="faq-icon">🔥</div>
+            <h4>Daily Deals?</h4>
+        </div>
+
+        <div class="faq-card" onclick="openFAQ('Currently only Cash on Delivery. Card payment coming soon!')">
+            <div class="faq-icon">💳</div>
+            <h4>Payment Method?</h4>
+        </div>
+
+        <div class="faq-card" onclick="openFAQ('Mostly within 30-40 minutes depending on your area.')">
+            <div class="faq-icon">⏱️</div>
+            <h4>Delivery Time?</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- Modal for FAQ -->
+<div class="faq-modal" id="faqModal">
+    <div class="faq-modal-box">
+        <span class="closeBtn" onclick="closeFAQ()">✖</span>
+        <p id="faqText"></p>
+    </div>
+</div>
+
+<!-- ==========================
+      FOOTER SECTION
+========================== -->
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <h3>Shale Pizza 🍕</h3>
+      <p>Bold by design, crafted with love. Serving crispy, cheesy joy since 2020.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4 class="footer-heading">Quick Links</h4>
+      <ul>
+        <li><a href="menu.html" class="footer-link">Pizzas</a></li>
+        <li><a href="appetizers.html" class="footer-link">Appetizers</a></li>
+        <li><a href="beverages.html" class="footer-link">Beverages</a></li>
+        <li><a href="dessert.html" class="footer-link">Desserts</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3 class="footer-heading">Follow Us</h3>
+      <br>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/your_instagram_handle" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/your_facebook_page" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      </div>
+      <p class="text-muted mt-2">Fresh. Tasty. Always hot.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2025 Shale Pizza. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+
+
+
+    <script src="/navbar/navbar.js"></script>
+
+ <script>
+function openFAQ(text) {
+    document.getElementById("faqText").innerText = text;
+    document.getElementById("faqModal").style.display = "flex";
+}
+function closeFAQ() {
+    document.getElementById("faqModal").style.display = "none";
+}
+</script>
+
+<script src="navbar.js"></script>
+
+</body>
+</html>

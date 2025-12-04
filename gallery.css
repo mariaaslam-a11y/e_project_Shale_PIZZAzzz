@@ -1,0 +1,253 @@
+/* =========================
+   GENERAL RESET
+========================= */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #fff7ee; /* Light cream background */
+    color: #222;
+}
+
+/* =========================
+   TAX BAR
+========================= */
+.tax-bar {
+    background-color: #FFD700;
+    color: #5A6F4E;
+    text-align: center;
+    padding: 8px 0;
+    font-weight: bold;
+    font-size: 14px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal .container {
+    max-width: 500px;
+    margin: 100px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* =========================
+   CAROUSEL
+========================= */
+.carousel {
+    width: 99%;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 60vh;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(247,0,0,0.2);
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+.div1 {
+    background: linear-gradient(to right, #d17519, #b4600c);
+}
+
+.py-5 {
+    color: #000000;
+    text-align: center;
+}
+
+/* =========================
+   GALLERY CARDS
+========================= */
+.pizza-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    margin-bottom: 15px;
+}
+
+.pizza-card img {
+    width: 100%;
+    display: block;
+    border-radius: 30px;
+    transition: transform 0.3s;
+    height: auto;
+}
+
+.pizza-card:hover img {
+    transform: scale(1.1);
+}
+.text-center{
+background: linear-gradient(to right, #d17519, #b4600c);
+}
+
+/* =========================
+   LOCATION SECTION
+========================= */
+.location {
+    background: linear-gradient(to right, #d17519, #b4600c);
+    padding: 40px;
+    color: #fff;
+    width: 100%;
+    text-align: center;
+}
+
+.intro-text {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+    color: #CC7A02;
+}
+
+/* =========================
+   BRANCH CONTAINER
+========================= */
+.branch-container {
+    background: #ffffff;
+    color: #000;
+    border: 1px solid #CC7A02;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 50px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.branch-container h3 {
+    color: #CC7A02;
+    border-bottom: 3px solid #CC7A02;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.tagline {
+    font-style: italic;
+    margin-top: -10px;
+    margin-bottom: 30px;
+    color: #CC7A02;
+}
+
+/* =========================
+   LOCATION DETAILS FLEX
+========================= */
+.location-details {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   MAP IFRAME
+========================= */
+.store-map-iframe {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   TABLE
+========================= */
+table {
+    width: 100%;
+    max-width: 450px;
+    border-collapse: collapse;
+    flex-grow: 1;
+    color: #333;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #CC7A02;
+    text-align: left;
+}
+
+table th {
+    background-color: #fff3e0;
+    font-weight: 600;
+    color: #cc7a02;
+}
+
+/* =========================
+   MAP LINK BUTTON
+========================= */
+.map-link {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background-color: #CC7A02;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.map-link:hover {
+    background-color: #d17519;
+}
+
+/* =========================
+   FUTURE EXPANSION
+========================= */
+.future-expansion {
+    margin-top: 60px;
+    padding: 30px;
+    background-color: #fff8f5;
+    border-left: 10px solid #d17519;
+    border-top: 10px solid #d17519;
+    border-radius: 100px;
+}
+
+.future-expansion h2 {
+    color: #d17519;
+}
+
+/* =========================
+   SECTION DIVIDER
+========================= */
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-color: #d17519;
+    margin: 40px 0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .location-details {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .store-map-iframe {
+        max-width: 100%;
+    }
+
+    .branch-container {
+        padding: 20px;
+    }
+}

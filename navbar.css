@@ -1,0 +1,525 @@
+/* =========================================
+   GLOBAL RESET & FONT
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   TOP TAX BAR
+========================================= */
+.tax-bar {
+    background-color: #FFD700;
+    color: #5A6F4E;
+    text-align: center;
+    padding: 8px 0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* =========================================
+   MODAL STYLES
+========================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.container {
+    text-align: center;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    width: 350px;
+    max-width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Logo Fix */
+.modal .logo {
+    width: 100px;
+    margin: 0 auto 10px;
+}
+.modal .logo img {
+    width: 100%;
+}
+
+.toggle-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.toggle-buttons button {
+    background: #ddd;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 0 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.toggle-buttons button.active {
+    background-color: #ffdb58;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.hidden { display: none !important; }
+
+.location-btn {
+    background-color: #708238;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+.location-btn:hover { background-color: #5b6b1f; }
+
+select, input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.select-btn {
+    background-color: #ffdb58;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.select-btn:hover { background-color: #f1c93b; }
+
+.location-box {
+    background: #f8f8f8;
+    padding: 10px;
+    border-radius: 10px;
+}
+.colorlogo{
+    background-color: #3E4A2A;
+}
+/* =========================================
+   NAVBAR  (Olive + Mustard Theme)
+========================================= */
+.navbar {
+    background-color:  #3E4A2A;
+    padding: 20px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn:hover {
+    background-color: #e6c200;
+}
+
+.cart-icon:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.btn {
+    background-color: #FFD700;
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+.btn .loc-info {
+    font-size: 11px;
+    color: #555;
+}
+
+.navbar .logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+.navbar .logo img {
+    width: 100%;
+}
+
+/* Cart Icon */
+.cart-icon {
+    color: #FFD700;
+    font-size: 24px;
+    position: relative;
+    cursor: pointer;
+}
+.cart-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: red;
+    color: #fff;
+    font-size: 12px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Menu Toggle */
+.menu-toggle {
+    background-color: #FFD700;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* =========================================
+   SIDE PANEL
+========================================= */
+.side-panel-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+}
+.side-panel {
+    position: fixed;
+    top: 0;
+    right:0;
+    width: 300px;
+    height: 100%;
+    background-color: #FFD700;
+    padding: 80px 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    transform: translateX(100%);
+    transition: 0.3s;
+    z-index: 1000;
+   
+}
+
+.side-panel-option{
+text-decoration: none;
+}
+
+.side-panel.open {
+    transform: translateX(0);
+}
+
+.side-panel-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    font-size: 3rem;
+    background: none;
+    color: #3C4A33;
+    cursor: pointer;
+}
+
+.side-panel-option {
+    background-color: #5A6F4E;
+    color: #fff;
+    font-size: 1rem;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    min-height: 400px;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.carousel-item {
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-title {
+    text-align: center;
+    margin: 50px 0 25px;
+    color: #d92027;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Title Styling */
+.main-title {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #556B2F;
+    margin-bottom: 40px;
+}
+
+
+/* ============================
+✨ CUSTOMER REVIEWS (Premium Style)
+============================ */
+.reviews-pro {
+    padding: 40px 20px;
+    background: #fff8e1; /* soft mustard background */
+    text-align: center;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #3a3f2d; /* dark olive */
+    margin-bottom: 25px;
+}
+
+.review-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.review-box {
+    background: #ffffff;
+    border: 2px solid #c1b87a;
+    width: 280px;
+    padding: 20px;
+    border-radius: 16px;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.review-box:hover {
+    transform: translateY(-10px);
+    background: #e8e3c3;
+}
+
+.stars {
+    font-size: 22px;
+    color: #b59f3b; /* gold/mustard stars */
+    margin-bottom: 10px;
+}
+
+.review-text {
+    font-size: 15px;
+    color: #4b4b3e;
+    line-height: 20px;
+}
+
+/* ==========================
+      FAQ STYLING
+========================== */
+.faq-cards {
+    padding: 50px 20px;
+    background: #5A6F4E; /* Dark Olive */
+    text-align: center;
+}
+
+.faq-cards .main-title {
+    color: #FFD95A; /* Mustard */
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.faq-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.faq-card {
+    background: #586231;
+    width: 240px;
+    padding: 25px;
+    border-radius: 20px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.faq-card:hover {
+    background: #FFD95A;
+    color: #3E4A2A;
+    transform: translateY(-10px);
+    border-color: #3E4A2A;
+}
+
+.faq-icon {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+/* FAQ Modal */
+.faq-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.faq-modal-box {
+    background: #FFF4CE; /* Light Mustard */
+    padding: 25px;
+    width: 320px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid #3E4A2A;
+}
+
+.closeBtn {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+    color: #3E4A2A;
+}
+
+#faqText {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #3E4A2A;
+}
+/* =============== FOOTER =============== */
+.footer-section {
+  background: linear-gradient(135deg, #D4A017 0%, #C6A961 100%);
+  color: #2B2B2B;
+  padding: 40px 20px 20px 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-brand h3 {
+  font-size: 1.8rem;
+  color: #556B2F;
+  margin-bottom: 10px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: #2B2B2B;
+}
+
+.footer-heading {
+  color: #556B2F;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.footer-link {
+  color: #2B2B2B;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 5px;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #556B2F;
+}
+
+.footer-social .social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.social-icon i {
+  font-size: 24px;
+  color: #fff;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-icon:hover i {
+  color: #556B2F;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #2B2B2B;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .faq-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 768px) {
+    .nav-left { flex-direction: column; }
+    .btn { width: auto; }
+    .navbar .logo { width: 60px; height: 60px; }
+    .carousel-container { height: 250px; }
+}
